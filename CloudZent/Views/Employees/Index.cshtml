@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+<h1>Employees</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="searchString" value="@ViewBag.SearchString" class="form-control" placeholder="Search by name" />
+    </div>
+   <div class="col-md-3">
+    <select name="departmentId" class="form-select">
+        <option value="">All Departments</option>
+        @foreach (var d in (IEnumerable<CloudZent.Models.Department>)ViewBag.Departments)
+        {
+            var isSelected = ViewBag.SelectedDepartment != null && 
+                             (int)ViewBag.SelectedDepartment == d.Id;
+            <option value="@d.Id" (isSelected ? "selected" : "")>@d.Name</option>
+        }
+    </select>
+</div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-secondary">Reset</a>
+        <a asp-action="Create" class="btn btn-success">Add Employee</a>
+    </div>
+</form>
+
+
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Position</th><th>Department</th><th>Hire Date</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Name</td>
+                <td>@e.Position</td>
+                <td>@e.Department?.Name</td>
+                <td>@e.HireDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p>Total Employee : @Model.Count()</p>
